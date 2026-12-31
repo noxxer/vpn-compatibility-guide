@@ -1,0 +1,20 @@
+name: Correction or outdated guidance
+description: Flag a factual error, changed upstream behavior or an unsafe step.
+title: '[Correction] '
+body:
+  - type: markdown
+    attributes:
+      value: Public issue. Use only public references and synthetic examples. Do not include logs, screenshots, credentials or sensitive security details.
+  - type: input
+    id: section
+    attributes:
+      label: Document and section
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should change and why?
+      description: Include the affected version and a public source if available.
+    validations:
+      required: true

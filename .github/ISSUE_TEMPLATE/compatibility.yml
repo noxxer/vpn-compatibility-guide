@@ -1,0 +1,33 @@
+name: Compatibility report
+description: Report a working or failing combination without posting network data.
+title: '[Compatibility] '
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Do not attach files, screenshots, logs or raw command output. No new experiments required.
+  - type: input
+    id: versions
+    attributes:
+      label: OS, Tailscale variant and version, second VPN and version
+      placeholder: macOS version, Standalone or App Store, VPN app and protocol
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: Symptom and evidence
+      description: Describe startup order and route shape without addresses. Separate coordination, peer path, service, DNS and roaming. Mark unknowns.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Existing test and outcome, if any
+      description: What changed, observation duration, what stayed the same and what happened after undo?
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed identifiers, addresses, secrets, raw output and attachments.
+          required: true

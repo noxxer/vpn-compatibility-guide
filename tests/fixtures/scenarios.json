@@ -1,0 +1,368 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "note": "Synthetic data. No real devices, names or addresses.",
+  "scenarios": [
+    {
+      "id": "connected-no-state-control-key",
+      "layers": {
+        "client": "pass",
+        "coordination": "fail",
+        "map_sync": "fail",
+        "derp": "unknown",
+        "udp": "not_tested",
+        "peers": "not_tested",
+        "dns": "unknown",
+        "service": "not_tested"
+      },
+      "peer_path": null,
+      "confirmed": true,
+      "raw": {
+        "system_service": "Connected",
+        "BackendState": "NoState",
+        "has_address": false,
+        "health": ["fetch control key", "no DNS fallback candidates"],
+        "full_maps": 0,
+        "active_requests": 0,
+        "sample_seconds": 180
+      },
+      "expected": {
+        "headline": "bootstrap_failed",
+        "roaming": "at_risk"
+      },
+      "why": "Repeated control-key errors with no initial map differ from a stale map. Do not probe old peer addresses."
+    },
+    {
+      "id": "connected-out-of-sync-lan-peer",
+      "layers": {
+        "client": "pass",
+        "coordination": "fail",
+        "map_sync": "fail",
+        "derp": "unknown",
+        "udp": "fail",
+        "peers": "pass",
+        "dns": "not_tested",
+        "service": "not_tested"
+      },
+      "peer_path": "lan",
+      "confirmed": true,
+      "raw": {
+        "BackendState": "Running",
+        "Online": false,
+        "health": [
+          "not-in-map-poll"
+        ],
+        "UDP": false,
+        "RegionLatency": {},
+        "PreferredDERP": 0
+      },
+      "expected": {
+        "headline": "out_of_sync",
+        "roaming": "at_risk"
+      },
+      "why": "Connected UI and a LAN ping must not hide lost sync"
+    },
+    {
+      "id": "out-of-sync-warning-not-visible-yet",
+      "layers": {
+        "client": "pass",
+        "coordination": "fail",
+        "map_sync": "fail",
+        "derp": "unknown",
+        "udp": "fail",
+        "peers": "unknown",
+        "dns": "not_tested",
+        "service": "not_tested"
+      },
+      "peer_path": null,
+      "confirmed": true,
+      "raw": {
+        "BackendState": "Running",
+        "Online": false,
+        "health": [],
+        "UDP": false,
+        "RegionLatency": {},
+        "PreferredDERP": 0
+      },
+      "expected": {
+        "headline": "out_of_sync",
+        "roaming": "at_risk"
+      },
+      "why": "Empty Health is not evidence of sync"
+    },
+    {
+      "id": "online-flag-lags",
+      "layers": {
+        "client": "pass",
+        "coordination": "unknown",
+        "map_sync": "unknown",
+        "derp": "unknown",
+        "udp": "fail",
+        "peers": "pass",
+        "dns": "pass",
+        "service": "not_tested"
+      },
+      "peer_path": "lan",
+      "confirmed": false,
+      "raw": {
+        "BackendState": "Running",
+        "Online": true,
+        "health": [],
+        "map_messages_delta": 0,
+        "sample_seconds": 30,
+        "UDP": false,
+        "RegionLatency": {},
+        "PreferredDERP": 0
+      },
+      "expected": {
+        "headline": "degraded",
+        "roaming": "at_risk"
+      },
+      "why": "Online may lag silent loss; without a growing counter it is unknown"
+    },
+    {
+      "id": "ping-recovers-without-sync",
+      "layers": {
+        "client": "pass",
+        "coordination": "fail",
+        "map_sync": "fail",
+        "derp": "unknown",
+        "udp": "fail",
+        "peers": "pass",
+        "dns": "pass",
+        "service": "pass"
+      },
+      "peer_path": "lan",
+      "confirmed": true,
+      "expected": {
+        "headline": "out_of_sync",
+        "roaming": "at_risk"
+      },
+      "why": "Ping and service recovery on a LAN is not repair"
+    },
+    {
+      "id": "all-tested-paths-fail-first-run",
+      "layers": {
+        "client": "pass",
+        "coordination": "fail",
+        "map_sync": "fail",
+        "derp": "fail",
+        "udp": "fail",
+        "peers": "fail",
+        "dns": "fail",
+        "service": "fail"
+      },
+      "peer_path": null,
+      "confirmed": false,
+      "expected": {
+        "headline": "out_of_sync",
+        "roaming": "at_risk"
+      },
+      "why": "One run cannot confirm Unreachable"
+    },
+    {
+      "id": "all-tested-paths-fail-confirmed",
+      "layers": {
+        "client": "pass",
+        "coordination": "fail",
+        "map_sync": "fail",
+        "derp": "fail",
+        "udp": "fail",
+        "peers": "fail",
+        "dns": "fail",
+        "service": "fail"
+      },
+      "peer_path": null,
+      "confirmed": true,
+      "expected": {
+        "headline": "unreachable",
+        "roaming": "at_risk"
+      },
+      "why": "Two consecutive runs on one network"
+    },
+    {
+      "id": "udp-blocked-relay-works",
+      "layers": {
+        "client": "pass",
+        "coordination": "pass",
+        "map_sync": "pass",
+        "derp": "pass",
+        "udp": "fail",
+        "peers": "pass",
+        "dns": "pass",
+        "service": "pass"
+      },
+      "peer_path": "relay",
+      "confirmed": true,
+      "expected": {
+        "headline": "healthy",
+        "roaming": "no_known_blocker"
+      },
+      "why": "DERP over TCP works; UDP=false alone is not a failure"
+    },
+    {
+      "id": "coordination-outage-derp-works",
+      "layers": {
+        "client": "pass",
+        "coordination": "fail",
+        "map_sync": "fail",
+        "derp": "pass",
+        "udp": "pass",
+        "peers": "pass",
+        "dns": "pass",
+        "service": "pass"
+      },
+      "peer_path": "internet",
+      "confirmed": true,
+      "expected": {
+        "headline": "out_of_sync",
+        "roaming": "at_risk"
+      },
+      "why": "Existing connections continue, sync does not"
+    },
+    {
+      "id": "magicdns-captured",
+      "layers": {
+        "client": "pass",
+        "coordination": "pass",
+        "map_sync": "pass",
+        "derp": "pass",
+        "udp": "pass",
+        "peers": "pass",
+        "dns": "fail",
+        "service": "not_tested"
+      },
+      "peer_path": "internet",
+      "confirmed": true,
+      "expected": {
+        "headline": "degraded",
+        "roaming": "no_known_blocker"
+      },
+      "why": "Address access works, names do not"
+    },
+    {
+      "id": "ping-ok-service-blocked",
+      "layers": {
+        "client": "pass",
+        "coordination": "pass",
+        "map_sync": "pass",
+        "derp": "pass",
+        "udp": "pass",
+        "peers": "pass",
+        "dns": "pass",
+        "service": "fail"
+      },
+      "peer_path": "internet",
+      "confirmed": true,
+      "expected": {
+        "headline": "degraded",
+        "roaming": "no_known_blocker"
+      },
+      "why": "tailscale ping does not test the local OS path"
+    },
+    {
+      "id": "no-peer-configured",
+      "layers": {
+        "client": "pass",
+        "coordination": "pass",
+        "map_sync": "pass",
+        "derp": "pass",
+        "udp": "pass",
+        "peers": "not_tested",
+        "dns": "pass",
+        "service": "not_tested"
+      },
+      "peer_path": null,
+      "confirmed": true,
+      "expected": {
+        "headline": "degraded",
+        "roaming": "no_known_blocker"
+      },
+      "why": "Healthy needs a tested peer or service"
+    },
+    {
+      "id": "derp-map-download-only",
+      "layers": {
+        "client": "pass",
+        "coordination": "pass",
+        "map_sync": "pass",
+        "derp": "unknown",
+        "udp": "unknown",
+        "peers": "pass",
+        "dns": "pass",
+        "service": "pass"
+      },
+      "peer_path": "internet",
+      "confirmed": true,
+      "raw": {
+        "public_map_https": 200,
+        "netcheck": "timeout"
+      },
+      "expected": {
+        "headline": "degraded",
+        "roaming": "unknown"
+      },
+      "why": "Public map over HTTPS does not prove relay access"
+    },
+    {
+      "id": "disabled",
+      "layers": {
+        "client": "disabled",
+        "coordination": "not_tested",
+        "map_sync": "not_tested",
+        "derp": "not_tested",
+        "udp": "not_tested",
+        "peers": "not_tested",
+        "dns": "not_tested",
+        "service": "not_tested"
+      },
+      "peer_path": null,
+      "confirmed": false,
+      "expected": {
+        "headline": "disabled",
+        "roaming": "unknown"
+      },
+      "why": "User choice, not a fault"
+    },
+    {
+      "id": "client-timeout",
+      "layers": {
+        "client": "unknown",
+        "coordination": "not_tested",
+        "map_sync": "not_tested",
+        "derp": "not_tested",
+        "udp": "not_tested",
+        "peers": "not_tested",
+        "dns": "not_tested",
+        "service": "not_tested"
+      },
+      "peer_path": null,
+      "confirmed": false,
+      "expected": {
+        "headline": "unknown",
+        "roaming": "unknown"
+      },
+      "why": "A timeout is not a verdict"
+    },
+    {
+      "id": "recovered",
+      "layers": {
+        "client": "pass",
+        "coordination": "pass",
+        "map_sync": "pass",
+        "derp": "pass",
+        "udp": "pass",
+        "peers": "pass",
+        "dns": "pass",
+        "service": "pass"
+      },
+      "peer_path": "internet",
+      "confirmed": true,
+      "expected": {
+        "headline": "healthy",
+        "roaming": "no_known_blocker"
+      },
+      "why": "Diagnosis is healthy; repair success also needs a real network-change run"
+    }
+  ]
+}

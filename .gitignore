@@ -1,0 +1,9 @@
+# Private handoff, local experiments, network captures and credentials
+START.local.md
+.local/
+.env
+.env.*
+*.pcap
+*.pcapng
+*.log
+.DS_Store
