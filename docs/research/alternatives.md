@@ -1,6 +1,6 @@
 # Alternatives: Tailscale next to a second VPN on macOS
 
-See also: [ideas, features and the case for a library](landscape.md).
+[Compare features](landscape.md#features) · [Browse field reports](../compatibility.md) · [Contribute a case](../../CONTRIBUTING.md)
 
 Checked 2026-12-30. Repository facts (license, last push, stars) come from the GitHub API that day; behaviour comes from each project's README, docs or source. **No third-party code was run**, so "claims" means exactly that.
 

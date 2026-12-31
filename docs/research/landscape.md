@@ -1,4 +1,4 @@
-# Ideas, features and the case for a library
+# Seven approaches to running Tailscale with another VPN
 
 Checked 2026-12-30 from READMEs, docs and selected source. No third-party code was run. Links, licenses and activity for most projects are in [alternatives](alternatives.md).
 

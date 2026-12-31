@@ -1,8 +1,10 @@
-# Tailscale says Connected. What still works?
+# Check Tailscale on macOS without restarting it
+
+Start by checking whether the Mac has a Tailscale address. Then check whether the coordination server is still sending updates. A device on the same LAN may still answer even if the server is unreachable. Restarting Tailscale could cut off that connection.
+
+The three commands below read local state. They use Tailscale Standalone and Python 3, with no `sudo` or packet capture. Keep raw output private. If a command fails or a field is missing, record the result as unknown.
 
 [Guide](../README.md) · [Tested workaround](standalone-trial.md) · [Experiment log](experiment-log.md)
-
-These checks are local and read-only. No `sudo`, packet capture, VPN restart or repository checkout. Examples use the macOS Standalone app and Python 3. Treat missing fields and command errors as **unknown**, never as zero. Keep raw status, metrics and logs private.
 
 ## Check the backend
 
@@ -58,7 +60,7 @@ If the failure and topology both match, review [the Standalone workaround and ro
 ## If coordination works
 
 - **Only names fail:** compare a fresh connection by IP and by name to the same owner-approved service. Investigate MagicDNS separately.
-- **Only a nearby device works:** test a new connection to an owned device on another network. Record direct versus relayed transport. A service failure is not automatically a routing failure.
+- **Only a nearby device works:** choose a device you own on another network. With permission, run `tailscale ping` against its current Tailscale address. A reply marked `via DERP` shows that the ping used a relay. A direct reply leaves the relay path untested. Then open a new connection to the service you actually need. A ping alone cannot tell you whether that service is listening.
 - **`UDP=false` or zero measured regions:** a relay over TCP may still work. A relay TCP handshake is not evidence that a peer packet traversed it. A separate CLI process may even [fetch its own public relay map](https://github.com/tailscale/tailscale/blob/v1.106.7/cmd/tailscale/cli/netcheck.go#L124-L139).
 
 ## Handoff for a person or an agent

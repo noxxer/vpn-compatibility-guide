@@ -1,8 +1,18 @@
-# Compatibility and evidence
+# VPN compatibility index
 
-[Home](../README.md) · [Test record](experiment-log.md) · [Report a different result](../CONTRIBUTING.md)
+[Home](../README.md) · [Case template](../cases/TEMPLATE.md) · [How to contribute](../CONTRIBUTING.md)
 
-Last observed: **2026-12-31**. Only one combination has first-hand evidence here. A version match is not permission to change a machine.
+## Cases by platform and symptom
+
+Each row links to a field report, not a general verdict about two products. **Evidence** describes who checked the claim. **Outcome** describes how much of the stated goal worked. An unsuccessful test can be strong evidence.
+
+| Platform | Clients and symptom | Outcome | Evidence | Observed |
+|---|---|---|---|---|
+| macOS 15.7.7 | [Tailscale Standalone 1.106.7 + AmneziaWG: Connected but no network map](../cases/macos/tailscale-amneziawg-route-binding.md) | Partial: coordination restored, off-LAN service untested | Observed | 2026-12-31 |
+
+## Scope of the Tailscale and AmneziaWG tests
+
+Only one combination has first-hand evidence from the original investigation. A version match is not permission to change a machine.
 
 | macOS / Tailscale | Other VPN | Coordination with route binding | Peer and service | Limits |
 |---|---|---|---|---|
